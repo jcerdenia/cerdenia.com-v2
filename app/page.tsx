@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Footer from "./components/Footer";
 import NavLinks from "./components/NavLinks";
+import SubstackFeed from "./components/SubstackFeed";
 import Link from "next/link";
 
 export default function Home() {
@@ -48,6 +49,8 @@ export default function Home() {
             </a>
           </cite>
         </blockquote>
+
+        <SubstackFeed limit={5} />
 
         <NavLinks />
       </div>
