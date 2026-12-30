@@ -50,7 +50,7 @@ export default function Home() {
           </cite>
         </blockquote>
 
-        <SubstackFeed limit={5} />
+        <SubstackFeed limit={3} />
 
         <NavLinks />
       </div>
