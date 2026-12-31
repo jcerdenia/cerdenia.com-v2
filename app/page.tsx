@@ -1,8 +1,9 @@
-import Image from "next/image";
 import Footer from "./components/Footer";
+import HeroPhoto from "./components/HeroPhoto";
 import NavLinks from "./components/NavLinks";
 import SubstackFeed from "./components/SubstackFeed";
 import Link from "next/link";
+import PullQuote from "./components/PullQuote";
 
 export default function Home() {
   return (
@@ -15,40 +16,12 @@ export default function Home() {
           </h1>
         </div>
 
-        {/* Photo */}
-        <div className="mb-8 sm:mb-10">
-          <Image
-            src="/tfo.jpeg"
-            alt="Joshua Cerdenia"
-            width={800}
-            height={500}
-            className="w-full object-cover"
-            priority
-          />
-          <figcaption className="mt-2 text-sm text-zinc-500">
-            Photo: The Florida Orchestra (2023)
-          </figcaption>
-        </div>
+        <HeroPhoto
+          src="/tfo.jpeg"
+          caption="Photo: The Florida Orchestra (2023)"
+        />
 
-        {/* Pull quote */}
-        <blockquote className="mb-12 border-l-2 border-zinc-200 pl-5 text-base leading-8 sm:mb-16 sm:pl-6 sm:text-lg">
-          Cerdenia&apos;s{" "}
-          <Link href="/compositions/feuertrunken">
-            <em>Feuertrunken</em>
-          </Link>{" "}
-          … is filled with urgency, intensity, energy, excitement and a flurry of
-          sounds both soft and otherwise, percussive and brass pronouncements,
-          and endless rhythms … a piece of enormous power that moves from one
-          emotional platform to the next, interspersed with moments of
-          tranquility before powering on. Waves of sound. It was stimulating and
-          vibrant — a treat to hear.
-          <cite className="mt-4 block text-sm not-italic">
-            —{" "}
-            <a href="https://www.dailypress.com/2020/03/10/virginia-symphony-orchestra-offers-exciting-evening-filled-with-sound-and-fury/">
-              The Virginia Gazette
-            </a>
-          </cite>
-        </blockquote>
+        <PullQuote />
 
         <SubstackFeed limit={3} />
 
