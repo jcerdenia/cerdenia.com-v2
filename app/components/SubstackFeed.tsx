@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getSubstackPosts, SUBSTACK_URL } from "@/lib/substack";
+import { getSubstackFeed, SUBSTACK_URL } from "@/lib/substack";
 
 interface SubstackFeedProps {
   limit?: number;
@@ -19,12 +19,14 @@ function formatDate(dateString: string): string {
 
 export default async function SubstackFeed({
   limit = 5,
-  headerText = "Latest on Substack",
+  headerText,
   linkText,
 }: SubstackFeedProps) {
-  const posts = await getSubstackPosts(limit);
+  const { title: feedTitle, posts } = await getSubstackFeed(limit);
 
   if (posts.length === 0) return null;
+
+  const heading = headerText ?? (feedTitle || "Latest on Substack");
 
   return (
     <section className="mb-12 sm:mb-16" aria-labelledby="substack-heading">
@@ -33,7 +35,7 @@ export default async function SubstackFeed({
           id="substack-heading"
           className="text-sm font-medium tracking-wide text-zinc-900 uppercase"
         >
-          {headerText}
+          {heading}
         </h2>
         {linkText && (
           <a

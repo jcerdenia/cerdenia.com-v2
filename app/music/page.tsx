@@ -7,7 +7,7 @@ export default function Compositions() {
 
   return (
     <>
-      <PageTitle>Compositions</PageTitle>
+      <PageTitle>Music</PageTitle>
 
       <CompositionsList works={works} />
     </>

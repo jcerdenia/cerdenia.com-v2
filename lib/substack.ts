@@ -6,6 +6,11 @@ export interface SubstackPost {
   image: string | null;
 }
 
+export interface SubstackFeedData {
+  title: string;
+  posts: SubstackPost[];
+}
+
 export const SUBSTACK_URL = "https://jcerdenia.substack.com";
 export const SUBSTACK_FEED_URL = `${SUBSTACK_URL}/feed`;
 
@@ -74,18 +79,32 @@ function parseRssItems(xml: string, limit: number): SubstackPost[] {
     .filter((post) => post.title && post.link);
 }
 
-export async function getSubstackPosts(limit = 5): Promise<SubstackPost[]> {
+function extractFeedTitle(xml: string): string {
+  const beforeItems = xml.split(/<item\b/i)[0] ?? "";
+  const withoutImage = beforeItems.replace(/<image\b[\s\S]*?<\/image>/gi, "");
+  return extractTag(withoutImage, "title");
+}
+
+export async function getSubstackFeed(limit = 5): Promise<SubstackFeedData> {
   try {
     const res = await fetch(SUBSTACK_FEED_URL, {
       next: { revalidate: 3600 },
       signal: AbortSignal.timeout(8000),
     });
 
-    if (!res.ok) return [];
+    if (!res.ok) return { title: "", posts: [] };
 
     const xml = await res.text();
-    return parseRssItems(xml, limit);
+    return {
+      title: extractFeedTitle(xml),
+      posts: parseRssItems(xml, limit),
+    };
   } catch {
-    return [];
+    return { title: "", posts: [] };
   }
+}
+
+export async function getSubstackPosts(limit = 5): Promise<SubstackPost[]> {
+  const { posts } = await getSubstackFeed(limit);
+  return posts;
 }
