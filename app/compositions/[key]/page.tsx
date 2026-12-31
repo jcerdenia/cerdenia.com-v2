@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import BackLink from "../../components/BackLink";
-import Footer from "../../components/Footer";
+import PageTitle from "../../components/PageTitle";
 import { getAllCompositions, getComposition } from "../../../lib/compositions";
 
 export async function generateStaticParams() {
@@ -21,13 +21,12 @@ export default async function WorkPage({
   if (!work || work.hidden || work.detail === false) notFound();
 
   return (
-    <main className="flex min-h-screen flex-col bg-white font-sans">
-      <div className="mx-auto w-full max-w-4xl flex-1 px-6 py-12 sm:px-16 sm:py-20">
-        <BackLink href="/compositions" label="Compositions" />
+    <>
+      <BackLink href="/compositions" label="Compositions" />
 
-        <h1 className="mb-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+        <PageTitle className="mb-3">
           {work.title} {work.subtitle && `(${work.subtitle})`}
-        </h1>
+        </PageTitle>
 
         <div className="mb-8 text-sm">
           {work.instrumentation && <p className="italic">For {work.instrumentation} ({work.year})</p>}
@@ -70,10 +69,8 @@ export default async function WorkPage({
           href="mailto:joshua@cerdenia.com"
           className="no-underline mt-10 inline-flex h-10 items-center border border-zinc-900 px-5 text-sm font-medium tracking-wide transition-colors hover:bg-zinc-900 hover:text-white sm:h-11 sm:px-6"
         >
-          Contact to Perform
-        </a>
-      </div>
-      <Footer />
-    </main>
+        Contact to Perform
+      </a>
+    </>
   );
 }

@@ -4,6 +4,7 @@ import { getSubstackPosts, SUBSTACK_URL } from "@/lib/substack";
 interface SubstackFeedProps {
   limit?: number;
   headerText?: string;
+  linkText?: string;
 }
 
 function formatDate(dateString: string): string {
@@ -16,7 +17,11 @@ function formatDate(dateString: string): string {
   });
 }
 
-export default async function SubstackFeed({ limit = 5, headerText = "Latest on Substack" }: SubstackFeedProps) {
+export default async function SubstackFeed({
+  limit = 5,
+  headerText = "Latest on Substack",
+  linkText,
+}: SubstackFeedProps) {
   const posts = await getSubstackPosts(limit);
 
   if (posts.length === 0) return null;
@@ -30,14 +35,16 @@ export default async function SubstackFeed({ limit = 5, headerText = "Latest on 
         >
           {headerText}
         </h2>
-        <a
-          href={SUBSTACK_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm text-zinc-600 no-underline hover:text-zinc-900 hover:underline underline-offset-4"
-        >
-          Viajes interiores →
-        </a>
+        {linkText && (
+          <a
+            href={SUBSTACK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-zinc-600 no-underline hover:text-zinc-900 hover:underline underline-offset-4"
+          >
+            {linkText} →
+          </a>
+        )}
       </div>
 
       <ul className="divide-y divide-zinc-200">

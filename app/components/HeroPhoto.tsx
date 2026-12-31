@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ReactMarkdown from "react-markdown";
 
 interface HeroPhotoProps {
   src: string;
@@ -25,7 +26,18 @@ export default function HeroPhoto({
       />
       {caption && (
         <figcaption className="mt-2 text-sm text-zinc-500">
-          {caption}
+          <ReactMarkdown
+            components={{
+              p: ({ children }) => <>{children}</>,
+              a: ({ href, children }) => (
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  {children}
+                </a>
+              ),
+            }}
+          >
+            {caption}
+          </ReactMarkdown>
         </figcaption>
       )}
     </figure>

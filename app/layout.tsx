@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import Footer from "./components/Footer";
+import Header from "./components/Header";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -28,7 +30,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${cormorant.variable} ${inter.variable} subpixel-antialiased`}>
-        {children}
+        <main className="flex min-h-screen flex-col bg-white font-sans">
+          <div className="mx-auto w-full max-w-4xl flex-1 px-6 py-12 sm:px-16 sm:py-20">
+            <Header />
+            {children}
+          </div>
+          <Footer />
+        </main>
         <Analytics />
       </body>
     </html>

@@ -1,8 +1,7 @@
 import fs from "fs";
 import path from "path";
 import ReactMarkdown from "react-markdown";
-import BackLink from "../components/BackLink";
-import Footer from "../components/Footer";
+import PageTitle from "../components/PageTitle";
 
 export default function Bio() {
   const content = fs.readFileSync(
@@ -11,13 +10,8 @@ export default function Bio() {
   );
 
   return (
-    <main className="flex min-h-screen flex-col bg-white font-sans">
-      <div className="mx-auto w-full max-w-4xl flex-1 px-6 py-12 sm:px-16 sm:py-20">
-        <BackLink />
-
-        <h1 className="mb-10 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Biography
-        </h1>
+    <>
+      <PageTitle>Biography</PageTitle>
 
         <div className="mb-10">
           <a
@@ -43,10 +37,8 @@ export default function Bio() {
             }}
           >
             {content}
-          </ReactMarkdown>
-        </div>
+        </ReactMarkdown>
       </div>
-      <Footer />
-    </main>
+    </>
   );
 }
