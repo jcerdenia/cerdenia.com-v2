@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
+  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/music", label: "Music" },
   { href: "/contact", label: "Contact" },
@@ -15,7 +16,10 @@ export default function NavLinks() {
   return (
     <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-5 sm:gap-7">
       {links.map(({ href, label }) => {
-        const isActive = pathname === href || pathname.startsWith(`${href}/`);
+        const isActive =
+          href === "/"
+            ? pathname === "/"
+            : pathname === href || pathname.startsWith(`${href}/`);
         return (
           <Link
             key={href}

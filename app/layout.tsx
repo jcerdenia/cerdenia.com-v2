@@ -31,11 +31,13 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${cormorant.variable} ${inter.variable} subpixel-antialiased`}>
         <main className="flex min-h-screen flex-col bg-white font-sans">
-          <div className="mx-auto w-full max-w-4xl flex-1 px-6 py-12 sm:px-16 sm:py-20">
+          <div className="mx-auto w-full max-w-5xl flex-1 px-6 pt-12 pb-12 sm:px-16 sm:pt-20 sm:pb-20">
             <Header />
-            {children}
+            <div className="w-full max-w-3xl">{children}</div>
           </div>
-          <Footer />
+          <div className="mx-auto w-full max-w-5xl px-6 pb-10 sm:px-16">
+            <Footer />
+          </div>
         </main>
         <Analytics />
       </body>
