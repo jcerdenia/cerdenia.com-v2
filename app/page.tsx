@@ -4,7 +4,7 @@ import SubstackFeed from "./components/SubstackFeed";
 export default function Home() {
   return (
     <>
-      <SubstackFeed headerText={"Writings"} limit={5} />
+      <SubstackFeed headerText={"Latest"} limit={5} />
     </>
   );
 }
