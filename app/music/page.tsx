@@ -6,7 +6,7 @@ export default function Music() {
     <>
       <PageTitle>Music</PageTitle>
 
-      <div className="space-y-10">
+      <div className="space-y-5">
         <p>Under renovation.</p>
 
         <p>

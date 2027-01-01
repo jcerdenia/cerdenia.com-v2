@@ -20,37 +20,24 @@ function formatDate(dateString: string): string {
 
 export default async function SubstackFeed({
   limit = 5,
-  headerText,
-  linkText,
+  headerText = "Latest on Substack",
 }: SubstackFeedProps) {
   const { title: feedTitle, posts } = await getSubstackFeed(limit);
 
   if (posts.length === 0) return null;
 
-  const heading = headerText ?? (feedTitle || "Latest on Substack");
-
   return (
     <section className="mb-12 sm:mb-16" aria-labelledby="substack-heading">
-      <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-zinc-200 pb-3">
+      <div className="flex items-baseline justify-between gap-4 pb-3">
         <h2
           id="substack-heading"
           className="text-sm font-medium tracking-wide text-zinc-900 uppercase"
         >
-          {heading}
+          {headerText}
         </h2>
-        {linkText && (
-          <a
-            href={SUBSTACK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-zinc-600 no-underline hover:text-zinc-900 hover:underline underline-offset-4"
-          >
-            {linkText} →
-          </a>
-        )}
       </div>
 
-      <ul className="divide-y divide-zinc-200">
+      <ul>
         {posts.map((post) => (
           <li key={post.link}>
             <a

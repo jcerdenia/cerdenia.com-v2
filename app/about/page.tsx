@@ -30,7 +30,7 @@ export default function Bio() {
         </ReactMarkdown>
       </div>
 
-      <div>
+      {/*<div>
         <a
           href="https://drive.google.com/drive/folders/1DGzXOmAL-m-obzNBZD5iO6Oa1rpBXG7E?usp=sharing"
           target="_blank"
@@ -38,7 +38,7 @@ export default function Bio() {
         >
           Photos & Bios for Press
         </a>
-      </div>
+      </div>*/}
     </>
   );
 }
