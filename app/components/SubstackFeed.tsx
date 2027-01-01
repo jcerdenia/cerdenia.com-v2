@@ -99,7 +99,7 @@ export default async function SubstackFeed({
       </ul>
 
       <div className="mt-4">
-        Read more at <Link href={SUBSTACK_URL}>{feedTitle}</Link> →
+        Read more at <Link href={SUBSTACK_URL}><em>{feedTitle}</em></Link>. →
       </div>
     </section>
   );
