@@ -1,26 +1,30 @@
 import Image from "next/image";
 import { getSubstackFeed, SUBSTACK_URL } from "@/lib/substack";
+import { DATE_LOCALES, dictionaries, TIME_ZONE, type Lang } from "@/lib/i18n";
 import Link from "next/link";
 
 interface SubstackFeedProps {
+  lang: Lang;
   limit?: number;
   headerText?: string;
   linkText?: string;
 }
 
-function formatDate(dateString: string): string {
+function formatDate(dateString: string, lang: Lang): string {
   const date = new Date(dateString);
   if (Number.isNaN(date.getTime())) return dateString;
-  return date.toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "2-digit",
+  return date.toLocaleDateString(DATE_LOCALES[lang], {
+    day: "numeric",
+    month: "long",
     year: "numeric",
+    timeZone: TIME_ZONE,
   });
 }
 
 export default async function SubstackFeed({
+  lang,
   limit = 5,
-  headerText = "Latest on Substack",
+  headerText = dictionaries[lang].latest,
 }: SubstackFeedProps) {
   const { title: feedTitle, posts } = await getSubstackFeed(limit);
 
@@ -68,7 +72,7 @@ export default async function SubstackFeed({
                     }
                     className="mb-1 block text-xs text-zinc-500"
                   >
-                    {formatDate(post.pubDate)}
+                    {formatDate(post.pubDate, lang)}
                   </time>
                 )}
                 <h3 className="text-base font-medium leading-snug text-zinc-900 underline-offset-4 group-hover:underline sm:text-lg">
@@ -86,7 +90,7 @@ export default async function SubstackFeed({
       </ul>
 
       <div className="mt-4">
-        Read more at <Link href={SUBSTACK_URL}><em>{feedTitle}</em></Link>. →
+        {dictionaries[lang].readMoreAt} <Link href={SUBSTACK_URL}><em>{feedTitle}</em></Link>. →
       </div>
     </section>
   );

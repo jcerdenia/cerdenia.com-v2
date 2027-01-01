@@ -1,19 +1,16 @@
-import fs from "fs";
-import path from "path";
 import ReactMarkdown from "react-markdown";
 import PageTitle from "../components/PageTitle";
+import { getContent } from "@/lib/content";
+import { dictionaries, type Lang } from "@/lib/i18n";
 
-export default function Bio() {
-  const content = fs.readFileSync(
-    path.join(process.cwd(), "content/about.md"),
-    "utf8"
-  );
+export default function About({ lang }: { lang: Lang }) {
+  const { content, lang: contentLang } = getContent("about", lang);
 
   return (
     <>
-      <PageTitle>About</PageTitle>
+      <PageTitle>{dictionaries[lang].about}</PageTitle>
 
-      <div className="max-w-2xl mb-10">
+      <div lang={contentLang} className="max-w-2xl mb-10">
         <ReactMarkdown
           components={{
             p: ({ children }) => (

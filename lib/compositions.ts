@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { Work } from "../app/archive/compositions/types";
+import { Work } from "../app/(en)/archive/compositions/types";
 
 const DIR = path.join(process.cwd(), "content/compositions");
 

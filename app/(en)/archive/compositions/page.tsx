@@ -1,6 +1,6 @@
-import PageTitle from "../../components/PageTitle";
+import PageTitle from "@/app/components/PageTitle";
 import CompositionsList from "./CompositionsList";
-import { getAllCompositions } from "../../../lib/compositions";
+import { getAllCompositions } from "@/lib/compositions";
 
 export default function Compositions() {
   const works = getAllCompositions();

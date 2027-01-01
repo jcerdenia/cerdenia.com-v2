@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
-import BackLink from "../../../components/BackLink";
-import PageTitle from "../../../components/PageTitle";
-import { getAllCompositions, getComposition } from "../../../../lib/compositions";
+import BackLink from "@/app/components/BackLink";
+import PageTitle from "@/app/components/PageTitle";
+import { getAllCompositions, getComposition } from "@/lib/compositions";
 
 export async function generateStaticParams() {
   return getAllCompositions()
