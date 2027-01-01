@@ -25,7 +25,7 @@ export default function NavLinks() {
             key={href}
             href={href}
             aria-current={isActive ? "page" : undefined}
-            className={`text-sm tracking-wide transition-colors underline-offset-4 ${isActive
+            className={`font-sans text-sm tracking-wide transition-colors underline-offset-4 ${isActive
               ? "text-zinc-900 underline"
               : "text-zinc-600 no-underline hover:text-zinc-900 hover:underline"
               }`}

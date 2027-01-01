@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { getSubstackFeed, SUBSTACK_URL } from "@/lib/substack";
+import Link from "next/link";
 
 interface SubstackFeedProps {
   limit?: number;
@@ -87,7 +88,7 @@ export default async function SubstackFeed({
                   {post.title}
                 </h3>
                 {post.excerpt && (
-                  <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-zinc-600">
+                  <p className="mt-1.5 line-clamp-2 leading-6 text-zinc-600">
                     {post.excerpt}
                   </p>
                 )}
@@ -96,6 +97,10 @@ export default async function SubstackFeed({
           </li>
         ))}
       </ul>
+
+      <div className="mt-4">
+        Read more at <Link href={SUBSTACK_URL}>{feedTitle}</Link> →
+      </div>
     </section>
   );
 }
