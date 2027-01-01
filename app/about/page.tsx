@@ -13,17 +13,7 @@ export default function Bio() {
     <>
       <PageTitle>About</PageTitle>
 
-      <div className="mb-10">
-        <a
-          href="https://drive.google.com/drive/folders/1DGzXOmAL-m-obzNBZD5iO6Oa1rpBXG7E?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Photos & Bios for Press
-        </a>
-      </div>
-
-      <div className="max-w-2xl">
+      <div className="max-w-2xl mb-10">
         <ReactMarkdown
           components={{
             p: ({ children }) => (
@@ -38,6 +28,16 @@ export default function Bio() {
         >
           {content}
         </ReactMarkdown>
+      </div>
+
+      <div>
+        <a
+          href="https://drive.google.com/drive/folders/1DGzXOmAL-m-obzNBZD5iO6Oa1rpBXG7E?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Photos & Bios for Press
+        </a>
       </div>
     </>
   );

@@ -4,7 +4,7 @@ export default function PullQuote() {
   return (
     <blockquote className="mb-12 border-l-2 border-zinc-200 pl-5 text-base leading-8 sm:mb-16 sm:pl-6 sm:text-lg">
       Cerdenia&apos;s{" "}
-      <Link href="/compositions/feuertrunken">
+      <Link href="/archive/compositions/feuertrunken">
         <em>Feuertrunken</em>
       </Link>{" "}
       … is filled with urgency, intensity, energy, excitement and a flurry of

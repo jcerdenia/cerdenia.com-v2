@@ -59,7 +59,7 @@ export default function CompositionsList({ works }: { works: Work[] }) {
                 <li key={work.key} className="flex items-baseline justify-between gap-4 py-3">
                   <div>
                     {work.detail !== false ? (
-                      <Link href={`/compositions/${work.key}`} className="font-medium hover:underline">
+                      <Link href={`/archive/compositions/${work.key}`} className="font-medium hover:underline">
                         {work.title}
                       </Link>
                     ) : (

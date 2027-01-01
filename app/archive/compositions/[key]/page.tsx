@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
-import BackLink from "../../components/BackLink";
-import PageTitle from "../../components/PageTitle";
-import { getAllCompositions, getComposition } from "../../../lib/compositions";
+import BackLink from "../../../components/BackLink";
+import PageTitle from "../../../components/PageTitle";
+import { getAllCompositions, getComposition } from "../../../../lib/compositions";
 
 export async function generateStaticParams() {
   return getAllCompositions()
@@ -22,7 +22,7 @@ export default async function WorkPage({
 
   return (
     <>
-      <BackLink href="/compositions" label="Compositions" />
+      <BackLink href="/archive/compositions" label="Compositions" />
 
         <PageTitle className="mb-3">
           {work.title} {work.subtitle && `(${work.subtitle})`}
