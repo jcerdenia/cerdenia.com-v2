@@ -20,6 +20,7 @@ const en = {
   latest: "Latest",
   readMoreAt: "Read more at",
   about: "About",
+  heroCaption: "Peter Paul Rubens and Jan Brueghel the Elder, _The Sense of Hearing_ (1617–18)"
 };
 
 const es: typeof en = {
@@ -29,6 +30,7 @@ const es: typeof en = {
   latest: "Lo último",
   readMoreAt: "Leer más en",
   about: "Sobre mí",
+  heroCaption: "Pedro Pablo Rubens y Jan Brueghel el Viejo, _El oído_ (1617–18)"
 };
 
 export const dictionaries: Record<Lang, typeof en> = { en, es };
